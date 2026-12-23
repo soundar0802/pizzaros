@@ -478,7 +478,8 @@ window.includesReady.then(function () {
 
         /* badge down the steps into the word SPOT */
         var steps = $$('.steps li').map(docBox);
-        var rv = docBox(reviews);
+        var hours = $('.hours');
+        var rv = docBox(hours && !hours.hidden ? hours : reviews);
         rv.y += rv.h - 90;
         rv.h = 0;
         var rx = W / 2;
@@ -486,7 +487,7 @@ window.includesReady.then(function () {
         add(rv.y + rv.h - H * 0.68, rx, rv.y + rv.h + 40, ball, 0, 1);
         steps.forEach(function (b, i) {
             var d = small ? 34 : 54;
-            add(b.y - H * 0.55, b.x + b.w - d * 1.15, b.y - d / 2 - 5, d, i ? 90 : 120, 1);
+            add(b.y - H * 0.55, b.x + b.w - d * 1.15, b.y - d / 2 - 5, d, i ? 90 : 30, 1);
         });
         var o = docBox($('.hit .o'));
         /* match the drawn letter exactly: its ink box gives the centre and the size */
@@ -1072,5 +1073,6 @@ window.includesReady.then(function () {
             }, 120);
         });
         window.addEventListener('load', function () { ScrollTrigger.refresh(); buildPath(); });
+        window.addEventListener('hours', function () { ScrollTrigger.refresh(); buildPath(); }); /* js/hours.js has shown its section */
     });
 });

@@ -25,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
 
-    <script type="application/ld+json">
+    <script type="application/ld+json" id="schema">
     {
         "@context": "https://schema.org",
         "@type": "FastFoodRestaurant",
@@ -39,12 +39,11 @@
             "addressLocality": "Rowley Regis",
             "postalCode": "B65 9LR",
             "addressCountry": "GB"
-        },
-        "openingHours": ["Mo-Th 12:00-22:00", "Fr-Su 12:00-23:00"]
+        }
     }
     </script>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
 
@@ -299,7 +298,18 @@
             </div>
         </section>
 
-        <!-- 8. Finale -->
+        <!-- 8. Opening hours: js/hours.js fills this from the order page; it stays hidden if they cannot be loaded -->
+        <section class="hours" id="hours" hidden>
+            <h2>Opening Hours</h2>
+            <table class="hours-table">
+                <thead>
+                    <tr><th scope="col">Day</th><th scope="col">Pickup</th><th scope="col">Delivery</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <!-- 9. Finale -->
         <section class="finale">
             <ol class="steps">
                 <li>
@@ -343,6 +353,7 @@
     <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
     <script src="js/pizza-textures.js"></script>
     <script src="js/includes.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/hours.js?v=10"></script>
+    <script src="js/main.js?v=10"></script>
 </body>
 </html>
