@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pizzarros | Pizza &amp; Fast Food Takeaway in Rowley Regis</title>
+    <meta name="description" content="Pizzarros serves loaded pizzas, handcrafted smash burgers, crispy chicken and desserts in Rowley Regis. Order online for collection or delivery.">
+    <meta name="theme-color" content="#ffc20e">
+    <link rel="icon" type="image/webp" href="images/pizzarros-logo.webp">
+
+    <!-- plain yellow screen until the page is laid out; js/main.js removes "loading" (8s safety net) -->
+    <style>
+        html.loading { background: #ffc20e; }
+        html.loading body { visibility: hidden; }
+    </style>
+    <script>
+        document.documentElement.classList.add('loading');
+        setTimeout(function () { document.documentElement.classList.remove('loading'); }, 8000);
+    </script>
+    <link rel="preload" href="fonts/Bobo.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="includes/header.html" as="fetch" crossorigin>
+    <link rel="preload" href="includes/footer.html" as="fetch" crossorigin>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FastFoodRestaurant",
+        "name": "Pizzarros",
+        "url": "https://pizzarrosonline.com",
+        "telephone": "+441217188888",
+        "servesCuisine": ["Pizza", "Burgers", "Kebab"],
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "35 Bell End",
+            "addressLocality": "Rowley Regis",
+            "postalCode": "B65 9LR",
+            "addressCountry": "GB"
+        },
+        "openingHours": ["Mo-Th 12:00-22:00", "Fr-Su 12:00-23:00"]
+    }
+    </script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="spot" aria-hidden="true"></div>
+
+    <div data-include="includes/header.html"></div>
+
+    <main>
+
+        <!-- 1. Hero -->
+        <section class="hero" id="home">
+            <div class="hero-disc"></div>
+            <h1 aria-label="Crave-Worthy Pizza &amp; Fast Food Takeaway">
+                <span class="line">Crave-Worthy Pizza</span>
+                <span class="line">&amp; Fast Food Takeaway</span>
+            </h1>
+            <canvas aria-hidden="true"></canvas>
+            <div class="hero-now">
+                <p aria-live="off">Pepperoni Overload</p>
+                <div>
+                    <button type="button" aria-label="Show Pepperoni Overload pizza" aria-pressed="true"></button>
+                    <button type="button" aria-label="Show Hot Vegetarian pizza" aria-pressed="false"></button>
+                    <button type="button" aria-label="Show Tuna Delight pizza" aria-pressed="false"></button>
+                </div>
+            </div>
+            <div class="hero-copy">
+                <p>Tuck into juicy smash burgers, crispy chicken sliders, and signature sauces right here in Rowley Regis.</p>
+                <a class="order" href="https://pizzarrosonline.com/order-now">Order Now</a>
+            </div>
+        </section>
+
+        <!-- 2. About -->
+        <section class="about" id="about">
+            <h2>The Ultimate Experience</h2>
+            <p class="about-text">When the cravings hit, Pizzarros delivers. We are Rowley Regis’s top spot for proper fast food - serving up loaded pizzas dripping with cheese, piping hot sides, and ultimate comfort food that hits the spot every time. Whether you’re grabbing a quick bite or need a late-night delivery straight to your door, we bring the flavour fast.</p>
+            <a class="order is-ink" href="https://pizzarrosonline.com/order-now">Order Now</a>
+            <div class="table">
+                <div class="tray" aria-hidden="true"></div>
+                <figure class="dish d-box"><img src="images/burger-box.webp" width="420" height="378" alt="Pizzarros Burger Box"></figure>
+                <figure class="dish d-pizza"><img src="images/meat-feast-pizza.webp" width="420" height="283" alt="Pizzarros Meat Feast Pizza"></figure>
+                <figure class="dish d-shake"><img src="images/ferrero-rocher-milkshake.webp" width="321" height="712" alt="Pizzarros Ferrero Rocher Milkshake"></figure>
+                <figure class="dish d-fries"><img src="images/curly-fries.webp" width="480" height="271" alt="Pizzarros Curly Fries"></figure>
+                <figure class="dish d-cake"><img src="images/matilda-cake.webp" width="560" height="384" alt="Pizzarros Matilda Cake"></figure>
+            </div>
+        </section>
+
+        <!-- 3. Smash burger -->
+        <section class="stack">
+            <div class="stack-body">
+                <img class="l1" src="images/smash-burger-bun.webp" width="1070" height="852" alt="Pizzarros Original Smash Burger">
+                <div class="stack-row r1">
+                    <h2>Handcrafted Smash Burgers</h2>
+                    <p>Every meal is carefully prepared to deliver freshness, quality, and memorable taste.</p>
+                </div>
+                <img class="l2" src="images/smash-burger-salad.webp" width="1070" height="852" alt="">
+                <div class="stack-row r2">
+                    <h3>Fresh Ingredients Daily</h3>
+                    <p>From fresh ingredients to expert preparation, every detail matters.</p>
+                </div>
+                <img class="l3" src="images/smash-burger-patties.webp" width="1070" height="852" alt="">
+                <div class="stack-row r3">
+                    <h3>Crispy Chicken &amp; Loaded Favourites</h3>
+                    <p>Fresh ingredients, quick service, and flavours that keep you coming back.</p>
+                </div>
+                <img class="l4" src="images/smash-burger-base.webp" width="1070" height="852" alt="">
+            </div>
+        </section>
+
+        <!-- 4. Specials -->
+        <section class="specials" id="specials">
+            <h2>Our Chef’s Specials</h2>
+            <div class="pie-wrap">
+                <div class="pie">
+                    <div class="slice"><figure><img class="cup" src="images/kunafa.webp" width="460" height="719" alt="Pizzarros Kunafa" draggable="false"></figure></div>
+                    <div class="slice"><figure><img src="images/chicken-nuggets.webp" width="620" height="361" alt="Pizzarros Chicken Nuggets" draggable="false"></figure></div>
+                    <div class="slice"><figure><img src="images/garlic-bread.webp" width="620" height="222" alt="Pizzarros Garlic Bread" draggable="false"></figure></div>
+                    <div class="slice"><figure><img src="images/onion-rings.webp" width="620" height="383" alt="Pizzarros Onion Rings" draggable="false"></figure></div>
+                    <div class="slice"><figure><img class="cup" src="images/choco-blast-sundae.webp" width="460" height="706" alt="Pizzarros Choco Blast Sundae" draggable="false"></figure></div>
+                    <div class="slice"><figure><img src="images/mozzarella-sticks.webp" width="620" height="304" alt="Pizzarros Mozzarella Sticks" draggable="false"></figure></div>
+                    <div class="hub">
+                        <h3 aria-live="polite">
+                            <span class="is-on">Kunafa</span>
+                            <span>Chicken Nuggets</span>
+                            <span>Garlic Bread</span>
+                            <span>Onion Rings</span>
+                            <span>Choco Blast Sundae</span>
+                            <span>Mozzarella Sticks</span>
+                        </h3>
+                        <a class="order" href="https://pizzarrosonline.com/order-now">Order Now</a>
+                    </div>
+                </div>
+                <div class="pie-ctrl">
+                    <button class="round" type="button" data-turn="-1" aria-label="Previous special">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>
+                    </button>
+                    <button class="round" type="button" data-turn="1" aria-label="Next special">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>
+                    </button>
+                </div>
+                <div class="pie-note">
+                    <h3>Pick Your Dish</h3>
+                    <p>Explore a flavour-packed menu and choose your favourite.</p>
+                    <a class="order is-ink" href="https://pizzarrosonline.com/order-now">Order Now</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Desserts -->
+        <section class="gelato" id="desserts">
+            <div class="flav" style="background: #ffeeb0"><img src="images/gelato-vanilla.webp" width="760" height="800" alt="Pizzarros Vanilla Gelato"></div>
+            <div class="flav" style="background: #f0b566"><img src="images/gelato-biscoff.webp" width="760" height="800" alt="Pizzarros Lotus Biscoff Gelato"></div>
+            <div class="flav" style="background: #d0916a"><img src="images/gelato-chocolate.webp" width="760" height="800" alt="Pizzarros Chocolate Gelato"></div>
+            <div class="flav" style="background: #ffb0bf"><img src="images/gelato-strawberry.webp" width="760" height="800" alt="Pizzarros Strawberry Gelato"></div>
+            <div class="flav" style="background: #8fd8f5"><img src="images/gelato-bubblegum.webp" width="760" height="800" alt="Pizzarros Bubblegum Gelato"></div>
+            <div class="flav" style="background: #f5e2c2"><img src="images/gelato-kinder.webp" width="760" height="800" alt="Pizzarros Kinder Bueno Gelato"></div>
+            <div class="flav" style="background: #ddb18c"><img src="images/gelato-ferrero.webp" width="760" height="800" alt="Pizzarros Ferrero Rocher Gelato"></div>
+            <div class="gelato-copy">
+                <h2>Craving Something Tasty?</h2>
+                <p>Our desserts are handcrafted with the finest ingredients to satisfy every craving. Whether you're celebrating a special moment or simply treating yourself, our cosy ambience and delightful menu make every visit a sweet escape.</p>
+            </div>
+            <div class="gelato-pick">
+                <p class="gelato-name" aria-live="polite">
+                    <span>Vanilla Gelato</span>
+                    <span>Lotus Biscoff Gelato</span>
+                    <span>Chocolate Gelato</span>
+                    <span>Strawberry Gelato</span>
+                    <span>Bubblegum Gelato</span>
+                    <span>Kinder Bueno Gelato</span>
+                    <span>Ferrero Rocher Gelato</span>
+                </p>
+                <div class="scoops">
+                    <button type="button" style="--c: #fbe9a6" aria-label="Vanilla Gelato" aria-pressed="false"></button>
+                    <button type="button" style="--c: #cf9550" aria-label="Lotus Biscoff Gelato" aria-pressed="false"></button>
+                    <button type="button" style="--c: #7c4024" aria-label="Chocolate Gelato" aria-pressed="false"></button>
+                    <button type="button" style="--c: #f08c9c" aria-label="Strawberry Gelato" aria-pressed="false"></button>
+                    <button type="button" style="--c: #6cc7ee" aria-label="Bubblegum Gelato" aria-pressed="false"></button>
+                    <button type="button" style="--c: #e2c296" aria-label="Kinder Bueno Gelato" aria-pressed="false"></button>
+                    <button type="button" style="--c: #8e5a3e" aria-label="Ferrero Rocher Gelato" aria-pressed="false"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Food in the box -->
+        <section class="feast" id="feast">
+            <h2>Crafted for Those Who Appreciate Great Food</h2>
+            <div class="boxes">
+                <article class="box">
+                    <div class="box-floor"><i></i></div>
+                    <div class="box-back"></div>
+                    <div class="box-side left"></div>
+                    <div class="box-side right"></div>
+                    <div class="box-lid">
+                        <div class="lid-in">
+                            <h3>Farmhouse Pizza</h3>
+                            <p>At Pizzarros, Rowley Regis, we believe takeaway should never compromise on quality. That’s why every dish is freshly prepared and carefully packed to keep it hot and full of flavour.</p>
+                            <a class="order is-ink" href="https://pizzarrosonline.com/order-now">Order Now</a>
+                        </div>
+                        <div class="lid-out"></div>
+                    </div>
+                    <div class="box-food is-flat"><img data-w="0.52" src="images/farmhouse-pizza.webp" width="820" height="529" alt="Pizzarros Farmhouse Pizza"></div>
+                    <div class="box-front">Food That Hits The Spot</div>
+                </article>
+                <article class="box">
+                    <div class="box-floor"><i></i></div>
+                    <div class="box-back"></div>
+                    <div class="box-side left"></div>
+                    <div class="box-side right"></div>
+                    <div class="box-lid">
+                        <div class="lid-in">
+                            <h3>Smash Spicy Burger</h3>
+                            <p>Why settle for average when you can enjoy food that’s hot, fresh, and full of flavour? We serve up restaurant-quality dishes, carefully prepared and packed to keep every bite just right.</p>
+                            <a class="order is-ink" href="https://pizzarrosonline.com/order-now">Order Now</a>
+                        </div>
+                        <div class="lid-out"></div>
+                    </div>
+                    <div class="box-food">
+                        <img data-w="0.46" src="images/smash-spicy-burger.webp" width="478" height="393" alt="Pizzarros Smash Spicy Burger">
+                    </div>
+                    <div class="box-front">Food That Hits The Spot</div>
+                </article>
+                <article class="box">
+                    <div class="box-floor"><i></i></div>
+                    <div class="box-back"></div>
+                    <div class="box-side left"></div>
+                    <div class="box-side right"></div>
+                    <div class="box-lid">
+                        <div class="lid-in">
+                            <h3>Calzone</h3>
+                            <p>Whether it’s a quick bite for yourself or a feast for the whole family, our menu is filled with delicious options to suit every craving.</p>
+                            <a class="order is-ink" href="https://pizzarrosonline.com/order-now">Order Now</a>
+                        </div>
+                        <div class="lid-out"></div>
+                    </div>
+                    <div class="box-food">
+                        <img data-w="0.64" src="images/calzone.webp" width="820" height="353" alt="Pizzarros Calzone">
+                    </div>
+                    <div class="box-front">Food That Hits The Spot</div>
+                </article>
+            </div>
+            <div class="feast-tabs">
+                <button type="button" aria-pressed="true">Pizza</button>
+                <button type="button" aria-pressed="false">Burger</button>
+                <button type="button" aria-pressed="false">Calzone</button>
+            </div>
+        </section>
+
+        <!-- 7. Reviews
+             To add a review: copy one <article class="receipt"> and change the name, data-stars and text.
+             The name buttons, arrows and counter update by themselves. -->
+        <section class="reviews" id="reviews">
+            <h2>Quality You Can See. Excellence You Can Trust.</h2>
+            <div class="till">
+                <p class="till-top"><i></i><span class="till-count">Pizzarros</span></p>
+                <div class="till-row">
+                    <button class="till-step" type="button" data-step="-1" aria-label="Previous review">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>
+                    </button>
+                    <div class="till-keys" data-lenis-prevent-touch></div>
+                    <button class="till-step" type="button" data-step="1" aria-label="Next review">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="feed">
+                <article class="receipt">
+                    <div class="slip">
+                        <h3>Oliver</h3>
+                        <div class="stars" data-stars="5"></div>
+                        <blockquote>So glad to see a new spot like Pizarro’s open up in Rowley Regis! We decided to give them a try since they are new, and we were really impressed. <mark>The pizza was absolutely delicious</mark>, the crust was excellent and the toppings tasted incredibly fresh. It’s <mark>fantastic to have a quality pizza place nearby</mark>. Wishing them the best of luck with the launch, we will definitely be ordering again!</blockquote>
+                        <p class="slip-end">Food That Hits The Spot</p>
+                        <div class="bars" aria-hidden="true"></div>
+                    </div>
+                </article>
+                <article class="receipt">
+                    <div class="slip">
+                        <h3>Megan</h3>
+                        <div class="stars" data-stars="5"></div>
+                        <blockquote>Tried the smash spicy burger meal tonight and yeah, <mark>they nailed it</mark>. Proper crispy edges on the beef and the jalapenos give it a right kick. Also you need to get the Ferrero Rocher shake, it’s <mark>thick as anything</mark> and they don’t skimp on the cream. Staff were dead nice even though the shop was hectic. Will defo be ordering again.</blockquote>
+                        <p class="slip-end">Food That Hits The Spot</p>
+                        <div class="bars" aria-hidden="true"></div>
+                    </div>
+                </article>
+                <article class="receipt">
+                    <div class="slip">
+                        <h3>Ryan</h3>
+                        <div class="stars" data-stars="5"></div>
+                        <blockquote>If you’re ordering from here you have to try the calzones. The Pepperoni Overload is a beast, <mark>literally bursting with cheese</mark>. I’ve got a massive sweet tooth so I had to try the Matilda Cake as well. It’s that proper, thick fudge cake that ruins your diet but is totally worth it. Heavy food but <mark>amazing quality</mark>.</blockquote>
+                        <p class="slip-end">Food That Hits The Spot</p>
+                        <div class="bars" aria-hidden="true"></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 8. Finale -->
+        <section class="finale">
+            <ol class="steps">
+                <li>
+                    <h3>Find Your Feast</h3>
+                    <p>Explore a variety of dishes and select what you love.</p>
+                </li>
+                <li>
+                    <h3>Secure Payment</h3>
+                    <p>Pay easily with a fast and protected checkout.</p>
+                </li>
+                <li>
+                    <h3>Enjoy Every Bite</h3>
+                    <p>Served hot, fresh, and full of flavour.</p>
+                </li>
+            </ol>
+            <h2 class="hit" aria-label="Food That Hits The Spot">
+                <span class="hl"><span class="hw">Food</span> <span class="hw">That</span> <span class="hw">Hits</span></span>
+                <span class="hl"><span class="hw">The</span> <span class="hw">Sp<span class="o">o</span>t</span></span>
+                <span class="hit-ring" aria-hidden="true"></span>
+            </h2>
+            <div class="finale-end">
+                <p>When hunger hits, Pizzarros in Rowley Regis is ready. We prepare every dish fresh, pack it with care, and get it to you without delay.</p>
+                <a class="order" href="https://pizzarrosonline.com/order-now">Order Now</a>
+            </div>
+        </section>
+
+    </main>
+
+    <div data-include="includes/footer.html"></div>
+
+    <a class="to-top" href="#home" aria-label="Back to top">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+            <g class="crust"><path d="M34.72 6.14A26 26 0 0 1 53.03 16.72"/><path d="M55.75 21.42A26 26 0 0 1 55.75 42.58"/><path d="M53.03 47.28A26 26 0 0 1 34.72 57.86"/><path d="M29.28 57.86A26 26 0 0 1 10.97 47.28"/><path d="M8.25 42.58A26 26 0 0 1 8.25 21.42"/><path d="M10.97 16.72A26 26 0 0 1 29.28 6.14"/></g>
+            <path class="arrow" d="M32 43V22M23 30.5l9-9 9 9"/>
+        </svg>
+    </a>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="js/pizza-textures.js"></script>
+    <script src="js/includes.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
