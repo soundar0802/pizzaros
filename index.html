@@ -43,7 +43,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="css/style.css?v=10">
+    <link rel="stylesheet" href="css/style.css?v=26">
 </head>
 <body>
 
@@ -186,67 +186,36 @@
             </div>
         </section>
 
-        <!-- 6. Food in the box -->
+        <!-- 6. The big spot: dishes ride round the rim, the one on top is described inside -->
         <section class="feast" id="feast">
             <h2>Crafted for Those Who Appreciate Great Food</h2>
-            <div class="boxes">
-                <article class="box">
-                    <div class="box-floor"><i></i></div>
-                    <div class="box-back"></div>
-                    <div class="box-side left"></div>
-                    <div class="box-side right"></div>
-                    <div class="box-lid">
-                        <div class="lid-in">
-                            <h3>Farmhouse Pizza</h3>
-                            <p>At Pizzarros, Rowley Regis, we believe takeaway should never compromise on quality. That’s why every dish is freshly prepared and carefully packed to keep it hot and full of flavour.</p>
-                            <a class="order is-ink" href="https://pizzarrosonline.com/order-now">Order Now</a>
-                        </div>
-                        <div class="lid-out"></div>
-                    </div>
-                    <div class="box-food is-flat"><img data-w="0.52" src="images/farmhouse-pizza.webp" width="820" height="529" alt="Pizzarros Farmhouse Pizza"></div>
-                    <div class="box-front">Food That Hits The Spot</div>
-                </article>
-                <article class="box">
-                    <div class="box-floor"><i></i></div>
-                    <div class="box-back"></div>
-                    <div class="box-side left"></div>
-                    <div class="box-side right"></div>
-                    <div class="box-lid">
-                        <div class="lid-in">
-                            <h3>Smash Spicy Burger</h3>
-                            <p>Why settle for average when you can enjoy food that’s hot, fresh, and full of flavour? We serve up restaurant-quality dishes, carefully prepared and packed to keep every bite just right.</p>
-                            <a class="order is-ink" href="https://pizzarrosonline.com/order-now">Order Now</a>
-                        </div>
-                        <div class="lid-out"></div>
-                    </div>
-                    <div class="box-food">
-                        <img data-w="0.46" src="images/smash-spicy-burger.webp" width="478" height="393" alt="Pizzarros Smash Spicy Burger">
-                    </div>
-                    <div class="box-front">Food That Hits The Spot</div>
-                </article>
-                <article class="box">
-                    <div class="box-floor"><i></i></div>
-                    <div class="box-back"></div>
-                    <div class="box-side left"></div>
-                    <div class="box-side right"></div>
-                    <div class="box-lid">
-                        <div class="lid-in">
-                            <h3>Calzone</h3>
-                            <p>Whether it’s a quick bite for yourself or a feast for the whole family, our menu is filled with delicious options to suit every craving.</p>
-                            <a class="order is-ink" href="https://pizzarrosonline.com/order-now">Order Now</a>
-                        </div>
-                        <div class="lid-out"></div>
-                    </div>
-                    <div class="box-food">
-                        <img data-w="0.64" src="images/calzone.webp" width="820" height="353" alt="Pizzarros Calzone">
-                    </div>
-                    <div class="box-front">Food That Hits The Spot</div>
-                </article>
-            </div>
-            <div class="feast-tabs">
-                <button type="button" aria-pressed="true">Pizza</button>
-                <button type="button" aria-pressed="false">Burger</button>
-                <button type="button" aria-pressed="false">Calzone</button>
+            <div class="wheel">
+                <div class="wheel-disc" aria-hidden="true"><i></i></div>
+                <figure class="rider"><img draggable="false" src="images/farmhouse-pizza.webp" width="820" height="529" alt="Pizzarros Farmhouse Pizza"></figure>
+                <figure class="rider"><img draggable="false" src="images/smash-spicy-burger.webp" width="478" height="393" alt="Pizzarros Smash Spicy Burger"></figure>
+                <figure class="rider"><img draggable="false" src="images/calzone-top-view.webp" width="822" height="511" alt="Pizzarros Calzone"></figure>
+                <div class="calls">
+                    <article class="is-on">
+                        <h3>Farmhouse Pizza</h3>
+                        <p>At Pizzarros, Rowley Regis, we believe takeaway should never compromise on quality. That’s why every dish is freshly prepared and carefully packed to keep it hot and full of flavour.</p>
+                        <a class="order" href="https://pizzarrosonline.com/order-now">Order Now</a>
+                    </article>
+                    <article>
+                        <h3>Smash Spicy Burger</h3>
+                        <p>Why settle for average when you can enjoy food that’s hot, fresh, and full of flavour? We serve up restaurant-quality dishes, carefully prepared and packed to keep every bite just right.</p>
+                        <a class="order" href="https://pizzarrosonline.com/order-now">Order Now</a>
+                    </article>
+                    <article>
+                        <h3>Calzone</h3>
+                        <p>Whether it’s a quick bite for yourself or a feast for the whole family, our menu is filled with delicious options to suit every craving.</p>
+                        <a class="order" href="https://pizzarrosonline.com/order-now">Order Now</a>
+                    </article>
+                </div>
+                <div class="feast-tabs">
+                    <button type="button" aria-pressed="true">Pizza</button>
+                    <button type="button" aria-pressed="false">Burger</button>
+                    <button type="button" aria-pressed="false">Calzone</button>
+                </div>
             </div>
         </section>
 
@@ -298,31 +267,47 @@
             </div>
         </section>
 
-        <!-- 8. Opening hours: js/hours.js fills this from the order page; it stays hidden if they cannot be loaded -->
-        <section class="hours" id="hours" hidden>
-            <h2>Opening Hours</h2>
-            <table class="hours-table">
-                <thead>
-                    <tr><th scope="col">Day</th><th scope="col">Pickup</th><th scope="col">Delivery</th></tr>
-                </thead>
-                <tbody></tbody>
-            </table>
-        </section>
-
-        <!-- 9. Finale -->
+        <!-- 8. Finale: one order on three phones; the spot is the fingertip, then lands in the word Spot -->
         <section class="finale">
             <ol class="steps">
-                <li>
-                    <h3>Find Your Feast</h3>
-                    <p>Explore a variety of dishes and select what you love.</p>
+                <li class="step">
+                    <div class="phone" aria-hidden="true">
+                        <div class="screen">
+                            <p class="scr-top">Pick Your Dish</p>
+                            <ul><li><img src="images/meat-feast-pizza.webp" width="420" height="283" alt=""><span>Meat Feast Pizza</span><i class="tap"></i></li><li><img src="images/curly-fries.webp" width="480" height="271" alt=""><span>Curly Fries</span><i></i></li><li><img src="images/calzone.webp" width="820" height="353" alt=""><span>Calzone</span><i></i></li><li><img src="images/onion-rings.webp" width="620" height="383" alt=""><span>Onion Rings</span><i></i></li></ul>
+                            <b class="scr-btn">Order Now</b>
+                        </div>
+                    </div>
+                    <div class="step-text">
+                        <h3>Find Your Feast</h3>
+                        <p>Explore a variety of dishes and select what you love.</p>
+                    </div>
                 </li>
-                <li>
-                    <h3>Secure Payment</h3>
-                    <p>Pay easily with a fast and protected checkout.</p>
+                <li class="step">
+                    <div class="phone" aria-hidden="true">
+                        <div class="screen">
+                            <p class="scr-top">Checkout</p>
+                            <div class="card"><u></u><em>&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull;</em></div>
+                            <svg class="tick" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><path d="M19 33l9 9 17-19"/></svg>
+                            <b class="scr-btn tap"><span>Pay Now</span><span>Paid</span></b>
+                        </div>
+                    </div>
+                    <div class="step-text">
+                        <h3>Secure Payment</h3>
+                        <p>Pay easily with a fast and protected checkout.</p>
+                    </div>
                 </li>
-                <li>
-                    <h3>Enjoy Every Bite</h3>
-                    <p>Served hot, fresh, and full of flavour.</p>
+                <li class="step">
+                    <div class="phone" aria-hidden="true">
+                        <div class="screen">
+                            <p class="scr-top">Food That Hits The Spot</p>
+                            <div class="pizza tap"><img data-pizza alt=""><img class="cutout" data-pizza alt=""></div>
+                        </div>
+                    </div>
+                    <div class="step-text">
+                        <h3>Enjoy Every Bite</h3>
+                        <p>Served hot, fresh, and full of flavour.</p>
+                    </div>
                 </li>
             </ol>
             <h2 class="hit" aria-label="Food That Hits The Spot">
@@ -353,7 +338,6 @@
     <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
     <script src="js/pizza-textures.js"></script>
     <script src="js/includes.js"></script>
-    <script src="js/hours.js?v=10"></script>
-    <script src="js/main.js?v=10"></script>
+    <script src="js/main.js?v=26"></script>
 </body>
 </html>

@@ -23,10 +23,6 @@ window.includesReady.then(function () {
         el.setAttribute('aria-label', count + ' out of 5 stars');
     });
 
-    $$('.lid-out').forEach(function (el) {
-        el.innerHTML = '<img src="images/pizzarros-logo.webp" width="520" height="515" alt="" loading="lazy">';
-    });
-
     var slices = $$('.slice');
     slices.forEach(function (el) {
         el.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 1000 1000" aria-hidden="true"><path d="M500 478 L270 79.600 A460 460 0 0 1 730 79.600 Z"/><circle cx="500" cy="195" r="124"/></svg>');
@@ -431,6 +427,27 @@ window.includesReady.then(function () {
         return { x: x, y: y, w: el.offsetWidth, h: el.offsetHeight };
     }
 
+    /* the order on three phones: the spot is the fingertip */
+    var steps = $$('.step');
+    var taps = steps.map(function (el) { return $('.tap', el); });
+    var tapAt = [];
+    $$('[data-pizza]').forEach(function (el) { if (window.PIZZA_TEXTURES) { el.src = window.PIZZA_TEXTURES.pepperoni; } });
+
+    /* where a button really is on the page, tilt of the phone included */
+    function tapPoint(i) {
+        var b = docBox(taps[i]);
+        var p = docBox($('.phone', steps[i]));
+        var tilt = W < 768 ? 0 : [-5, 0, 5][i] * Math.PI / 180;
+        var cx = p.x + p.w / 2;
+        var cy = p.y + p.h / 2;
+        var dx = b.x + b.w / 2 - cx;
+        var dy = b.y + b.h * (i === 2 ? 0.78 : 0.5) - cy;
+        return { x: cx + dx * Math.cos(tilt) - dy * Math.sin(tilt), y: cy + dx * Math.sin(tilt) + dy * Math.cos(tilt) };
+    }
+    function markSteps(y) {
+        steps.forEach(function (el, i) { el.classList.toggle('is-done', calm || y >= tapAt[i]); });
+    }
+
     function buildPath() {
         var small = W < 768;
         var ball = small ? 14 : 20;
@@ -476,18 +493,16 @@ window.includesReady.then(function () {
         add(badgeY - H * 0.6, W / 2, badgeY, t * 0.2, 0, 1);
         add(badgeY - H * 0.52, W / 2, badgeY, t * 0.3, 0, 0);
 
-        /* badge down the steps into the word SPOT */
-        var steps = $$('.steps li').map(docBox);
-        var hours = $('.hours');
-        var rv = docBox(hours && !hours.hidden ? hours : reviews);
-        rv.y += rv.h - 90;
-        rv.h = 0;
-        var rx = W / 2;
-        add(rv.y + rv.h - H * 0.74, rx, rv.y + rv.h + 10, 4, 0, 0);
-        add(rv.y + rv.h - H * 0.68, rx, rv.y + rv.h + 40, ball, 0, 1);
-        steps.forEach(function (b, i) {
-            var d = small ? 34 : 54;
-            add(b.y - H * 0.55, b.x + b.w - d * 1.15, b.y - d / 2 - 5, d, i ? 90 : 30, 1);
+        /* taps through the order, then into the word SPOT */
+        var fin = docBox($('.finale'));
+        var row = docBox($('.steps'));
+        var spots = steps.map(function (el, i) { return tapPoint(i); });
+        tapAt = spots.map(function (p, i) { return W < 768 ? p.y - H * 0.6 : row.y + H * (i * 0.17 - 0.34); });
+        add(tapAt[0] - H * 0.24, W / 2, fin.y - 30, ball, 0, 0);
+        add(tapAt[0] - H * 0.18, W / 2, fin.y + 24, ball * 1.4, 0, 1);
+        spots.forEach(function (p, i) {
+            add(tapAt[i], p.x, p.y, small ? 30 : 38, small ? 60 : 130, 1);
+            add(tapAt[i] + H * 0.04, p.x, p.y, small ? 30 : 38, 0, 1);
         });
         var o = docBox($('.hit .o'));
         /* match the drawn letter exactly: its ink box gives the centre and the size */
@@ -499,6 +514,7 @@ window.includesReady.then(function () {
         var tall = ink.actualBoundingBoxAscent + ink.actualBoundingBoxDescent;
         add(oy - H * 0.62, ox, oy, tall / 1.468, 200, 1, { ring: 2.6, end: true });
 
+        if (calm) { markSteps(0); }
         for (var i = 1; i < path.length; i++) { path[i].s = Math.max(path[i].s, path[i - 1].s + 1); }
 
         var ring = $('.hit-ring');
@@ -512,6 +528,7 @@ window.includesReady.then(function () {
 
     function updateSpot(y, time) {
         if (!path.length) { return; }
+        markSteps(y);
         var i = 0;
         while (i < path.length - 1 && path[i + 1].s <= y) { i++; }
         var a = path[i];
@@ -667,83 +684,72 @@ window.includesReady.then(function () {
         });
     });
 
-    /* ---------- 6. Food in the box ---------- */
+    /* ---------- 6. The big spot: dishes ride round its rim ---------- */
 
-    var boxes = $$('.box');
+    var wheel = $('.wheel');
+    var wheelDisc = $('.wheel-disc');
+    var riders = $$('.rider');
+    var calls = $$('.calls article');
     var tabs = $$('.feast-tabs button');
-    var boxNow = 0;
-    var boxBusy = null;
+    var ride = { at: 0 }; /* keeps counting up or down, so the wheel never has to spin back */
+    var onTop = 0;
 
-    /* one dish per box: a pizza lies flat on the floor, anything else stands on it */
-    function sizeFood() {
-        var bw = boxes[0].offsetWidth;
-        /* the front wall hides this much of the floor, so food is centred in what can be seen */
-        var middle = -Math.round(boxes[0].offsetHeight / Math.tan(38 * Math.PI / 180) / 3);
-        $$('.box-food').forEach(function (food) {
-            var img = $('img', food);
-            var w = Math.round(bw * Math.min(0.86, Number(img.dataset.w) * (W < 576 ? 1.3 : 1)));
-            var flat = food.classList.contains('is-flat');
-            var deep = flat ? w : w * 0.5;
-            var near = middle + (flat ? 0 : deep / 2);
-            var at = middle + 4;
-            img.style.width = w + 'px';
-            img.style.height = flat ? w + 'px' : 'auto';
-            food.style.setProperty('--near', near + 'px');
-            /* contact shadow, painted on the floor under the dish */
-            $('.box-floor i', food.parentNode).style.background = [[0.6, 0.42], [0.53, 0.6]].map(function (s) {
-                return 'radial-gradient(' + Math.round(w * s[0]) + 'px ' + Math.round(deep * s[0]) + 'px at 50% calc(50% + ' + at + 'px), rgba(45, 22, 0, ' + s[1] + ') 60%, rgba(45, 22, 0, 0.14) 88%, rgba(45, 22, 0, 0) 100%)';
-            }).join();
+    function drawWheel() {
+        var r = wheelDisc.offsetWidth / 2;
+        var gap = W < 768 ? 40 : (W < 1200 ? 36 : 40);
+        riders.forEach(function (el, k) {
+            var d = (((k - ride.at + 1.5) % 3) + 3) % 3 - 1.5; /* 0 = on top, -1 and 1 = either side */
+            var far = Math.abs(d);
+            var a = d * gap * Math.PI / 180;
+            el.style.transform = 'translate(' + (r * Math.sin(a)).toFixed(2) + 'px,' + (r * (1 - Math.cos(a))).toFixed(2) + 'px) rotate(' + (d * gap).toFixed(2) + 'deg) scale(' + (1 - Math.min(far, 1) * 0.36).toFixed(3) + ')';
+            el.style.opacity = clamp((1.45 - far) / 0.3, 0, 1);
+            el.style.zIndex = far < 0.5 ? 2 : 1;
         });
+        wheelDisc.firstElementChild.style.transform = 'rotate(' + (-ride.at * gap).toFixed(2) + 'deg)';
     }
-    function openBox(b) {
-        return gsap.timeline()
-            .to(b, { '--lid': '58deg', duration: 1.1, ease: 'back.out(1.2)' })
-            .to(b, { '--food': 1, duration: 0.7, ease: 'back.out(1.7)' }, 0.3);
-    }
-    function setBox(i, way) {
-        if (i === boxNow) { return; }
-        var dir = way || (i > boxNow ? 1 : -1);
-        var from = boxes[boxNow];
-        var to = boxes[i];
-        boxNow = i;
+    function rideTo(i) {
+        i = (i + 3) % 3;
+        if (i === onTop) { return; }
+        var step = (i - onTop + 3) % 3 === 1 ? 1 : -1;
+        onTop = i;
+        calls.forEach(function (el, k) { el.classList.toggle('is-on', k === i); });
         tabs.forEach(function (t, k) { t.setAttribute('aria-pressed', k === i); });
-        if (boxBusy) { boxBusy.progress(1); }
-        if (calm) {
-            gsap.set(from, { autoAlpha: 0 });
-            gsap.set(to, { autoAlpha: 1, x: 0, '--lid': '58deg', '--food': 1 });
-            return;
-        }
-        var away = W * 0.5 + from.offsetWidth * 0.8;
-        boxBusy = gsap.timeline()
-            .to(from, { '--food': 0, duration: 0.25, ease: 'power2.in' })
-            .to(from, { '--lid': '-90deg', duration: 0.45, ease: 'power2.in' }, 0.08)
-            .to(from, { x: -dir * away, duration: 0.5, ease: 'power2.in' })
-            .set(from, { autoAlpha: 0 })
-            .set(to, { autoAlpha: 1, x: dir * away, '--lid': '-90deg', '--food': 0 }, '-=0.2')
-            .to(to, { x: 0, duration: 0.6, ease: 'power3.out' }, '<')
-            .add(openBox(to), '-=0.15');
+        ride.to = (ride.to || 0) + step;
+        gsap.to(ride, { at: ride.to, duration: calm ? 0.01 : 1.15, ease: 'back.inOut(1.1)', overwrite: true, onUpdate: drawWheel });
     }
-    tabs.forEach(function (t, i) { t.addEventListener('click', function () { setBox(i); cycleBoxes(BOX_MOVE + REST); }); });
 
-    /* autoplay: waits while off screen or while the mouse is resting on a box */
-    var boxesIn = false;
-    var boxHeld = false;
-    var boxCall = null;
-    var REST = 3; /* autoplay: seconds each dish or review stays once it is fully showing */
-    var BOX_MOVE = 1.7; /* seconds one box takes to leave and the next to open */
+    /* autoplay: waits while off screen or while the mouse is resting on the words */
+    var wheelIn = false;
+    var wheelHeld = false;
+    var wheelCall = null;
+    var REST = 3; /* autoplay: seconds each review stays once it is fully showing */
+    var RIDE = 4.5; /* seconds from one dish to the next */
     var PRINT_MOVE = 3; /* seconds one receipt takes to leave and the next to print */
-    function cycleBoxes(wait) {
-        if (boxCall) { boxCall.kill(); }
+    function cycleWheel() {
+        if (wheelCall) { wheelCall.kill(); }
         if (calm) { return; }
-        boxCall = gsap.delayedCall(wait, function () {
-            if (boxesIn && !boxHeld) { setBox((boxNow + 1) % boxes.length, 1); }
-            cycleBoxes(BOX_MOVE + REST);
+        wheelCall = gsap.delayedCall(RIDE, function () {
+            if (wheelIn && !wheelHeld) { rideTo(onTop + 1); }
+            cycleWheel();
         });
     }
-    $('.boxes').addEventListener('pointerenter', function (e) { boxHeld = e.pointerType === 'mouse'; });
-    $('.boxes').addEventListener('pointerleave', function () { boxHeld = false; });
-    gsap.set(boxes, { rotationX: -38 });
-    gsap.set(boxes.slice(1), { autoAlpha: 0 });
+    var wheelX = null;
+    var swiped = false;
+    [tabs, riders].forEach(function (set) {
+        set.forEach(function (el, i) { el.addEventListener('click', function () { if (!swiped) { rideTo(i); cycleWheel(); } }); });
+    });
+    $('.calls').addEventListener('pointerover', function (e) { wheelHeld = e.pointerType === 'mouse'; });
+    $('.calls').addEventListener('pointerout', function () { wheelHeld = false; });
+    wheel.addEventListener('pointerdown', function (e) { wheelX = e.clientX; swiped = false; });
+    window.addEventListener('pointerup', function (e) {
+        if (wheelX !== null && Math.abs(e.clientX - wheelX) > 40) {
+            swiped = true;
+            rideTo(onTop + (e.clientX < wheelX ? 1 : -1));
+            cycleWheel();
+        }
+        wheelX = null;
+    });
+    window.addEventListener('pointercancel', function () { wheelX = null; });
 
     /* ---------- 7. Reviews: the till prints them ---------- */
 
@@ -891,8 +897,8 @@ window.includesReady.then(function () {
     function layout() {
         W = root.clientWidth;
         layoutHero();
+        drawWheel();
         if (three) { three.resize(); }
-        sizeFood();
         layoutReceipts();
         drawGelato();
         buildPath();
@@ -910,8 +916,8 @@ window.includesReady.then(function () {
             }
         });
         ScrollTrigger.create({
-            trigger: '.boxes', start: 'top 55%', end: 'bottom 25%',
-            onToggle: function (s) { boxesIn = s.isActive; if (s.isActive) { cycleBoxes(0.5 + REST); } }
+            trigger: wheel, start: 'top 60%', end: 'bottom 25%',
+            onToggle: function (s) { wheelIn = s.isActive; if (s.isActive) { cycleWheel(); } }
         });
         ScrollTrigger.create({
             trigger: '.till', start: 'top 55%', endTrigger: reviews, end: 'bottom 25%',
@@ -957,9 +963,6 @@ window.includesReady.then(function () {
             scrollTrigger: { trigger: gelato, start: 'top 80%', end: 'top 12%', scrub: 0.4 }
         });
 
-        gsap.set(boxes[0], { '--lid': '-90deg', '--food': 0 });
-        ScrollTrigger.create({ trigger: '.boxes', start: 'top 48%', once: true, onEnter: function () { boxBusy = openBox(boxes[0]); } });
-
         ScrollTrigger.create({
             trigger: '.till', start: 'top 62%', once: true,
             onEnter: function () {
@@ -969,9 +972,9 @@ window.includesReady.then(function () {
             }
         });
 
-        $$('.steps li').forEach(function (li) {
+        $$('.step-text').forEach(function (li) {
             gsap.from(li, {
-                y: 80, opacity: 0, duration: 0.7, ease: 'power3.out',
+                y: 40, opacity: 0, duration: 0.7, ease: 'power3.out',
                 scrollTrigger: { trigger: li, start: 'top 92%', toggleActions: 'play none none reverse' }
             });
         });
@@ -1073,6 +1076,5 @@ window.includesReady.then(function () {
             }, 120);
         });
         window.addEventListener('load', function () { ScrollTrigger.refresh(); buildPath(); });
-        window.addEventListener('hours', function () { ScrollTrigger.refresh(); buildPath(); }); /* js/hours.js has shown its section */
     });
 });
