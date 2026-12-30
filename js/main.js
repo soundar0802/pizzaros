@@ -133,7 +133,7 @@ window.includesReady.then(function () {
 
     /* sets a line of text around a circle, sized to fill the angle it is given */
     function arc(line, r, maxAngle) {
-        pen.font = '100px "Bobo"';
+        pen.font = '100px "Paytone One"';
         var total = pen.measureText(line.text).width;
         var angle = maxAngle;
         var size = 0;
@@ -164,7 +164,7 @@ window.includesReady.then(function () {
         var s1 = arc(lines[0], r1, wide ? 1.7 : (W > 575 ? 1.5 : 1.9));
         var r2 = r1 - s1 * (wide ? 0.96 : 1.02);
         var s2 = arc(lines[1], r2, wide ? 1.55 : (W > 575 ? 1.4 : 1.75));
-        var inner = cy - r2 + s2 * 0.12;
+        var inner = cy - r2 + s2 * 0.26;
         var now = $('.hero-now');
         var copy = $('.hero-copy');
         if (wide) {
@@ -507,7 +507,7 @@ window.includesReady.then(function () {
         var o = docBox($('.hit .o'));
         /* match the drawn letter exactly: its ink box gives the centre and the size */
         var fs = parseFloat(getComputedStyle($('.hit')).fontSize);
-        pen.font = fs + 'px "Bobo"';
+        pen.font = fs + 'px "Paytone One"';
         var ink = pen.measureText('o');
         var ox = o.x + (ink.actualBoundingBoxRight - ink.actualBoundingBoxLeft) / 2;
         var oy = o.y + ink.fontBoundingBoxAscent - (ink.actualBoundingBoxAscent - ink.actualBoundingBoxDescent) / 2;
@@ -761,7 +761,7 @@ window.includesReady.then(function () {
     var keys = receipts.map(function (r) {
         var b = document.createElement('button');
         b.type = 'button';
-        b.textContent = $('h3', r).textContent;
+        b.setAttribute('aria-label', 'Review by ' + $('h3', r).textContent);
         keyRow.appendChild(b);
         return b;
     });
@@ -773,12 +773,9 @@ window.includesReady.then(function () {
     var tillCall = null;
     var started = calm;
 
-    /* any number of reviews: the pressed key is kept in the middle of the row */
     function markKey() {
         keys.forEach(function (k, n) { k.setAttribute('aria-pressed', n === printed); });
         tillCount.textContent = 'Review ' + (printed + 1) + ' of ' + receipts.length;
-        var k = keys[printed];
-        keyRow.scrollTo({ left: k.offsetLeft - (keyRow.clientWidth - k.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
     }
 
     /* each receipt also exists as a chain of hinged strips, so the real text can curl in 3D */
@@ -934,12 +931,12 @@ window.includesReady.then(function () {
         });
 
         /* the burger starts closed and opens around the words */
-        var gap = function () { return parseFloat(getComputedStyle($('.stack')).getPropertyValue('--g')); };
+        var gap = function () { return $('.stack-body .l2').offsetTop - $('.stack-body .l1').offsetTop; };
         var open = gsap.timeline({ scrollTrigger: { trigger: '.stack-body', start: 'top 62%', end: 'center 52%', scrub: 0.4, invalidateOnRefresh: true } });
-        [1.5, 0.5, -0.5, -1.5].forEach(function (k, i) {
+        [1, 0, -1].forEach(function (k, i) {
             open.fromTo('.stack-body .l' + (i + 1), { y: function () { return gap() * k; } }, { y: 0, ease: 'none', duration: 1 }, 0);
         });
-        [1, 0, -1].forEach(function (k, i) {
+        [0.5, -0.5].forEach(function (k, i) {
             open.fromTo('.stack-row.r' + (i + 1), { y: function () { return gap() * k; }, scale: 0.3 }, { y: 0, scale: 1, ease: 'none', duration: 1 }, 0);
             open.fromTo('.stack-row.r' + (i + 1), { opacity: 0 }, { opacity: 1, ease: 'none', duration: 0.1 }, 0.12);
         });
@@ -1040,7 +1037,7 @@ window.includesReady.then(function () {
 
     gsap.set(hero, { visibility: 'hidden' });
 
-    var fonts = document.fonts ? Promise.all([document.fonts.load('100px "Bobo"'), document.fonts.load('400 19px "Outfit"')]) : Promise.resolve();
+    var fonts = document.fonts ? Promise.all([document.fonts.load('100px "Paytone One"'), document.fonts.load('400 19px "Outfit"')]) : Promise.resolve();
     var timeout = new Promise(function (r) { setTimeout(r, 2500); });
 
     Promise.race([fonts, timeout]).catch(function () {}).then(function () {
